@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سيف - المفكرة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- Main Screen -->
+        <div id="main-view" class="screen active">
+            <header class="app-header">
+                <div class="header-content">
+                    <h1 class="app-title">سيف</h1>
+                    <span class="app-subtitle">مفكرتك الخاصة</span>
+                </div>
+                <button class="search-btn" id="search-toggle" aria-label="بحث">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </header>
+
+            <div class="search-container hidden" id="search-container">
+                <input type="text" id="search-input" placeholder="ابحث في مذكراتك..." autocomplete="off">
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat">
+                    <span id="note-count">0</span>
+                    <span class="stat-label">مذكرة</span>
+                </div>
+            </div>
+
+            <main class="content-area" id="notes-container">
+                <!-- Notes will be injected here by JS -->
+                <div class="empty-state" id="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    <h2>لا توجد مذكرات بعد</h2>
+                    <p>اضغط على الزر الساخن لإضافة أولى مذكراتك</p>
+                </div>
+            </main>
+
+            <button class="fab-btn" id="add-note-btn" aria-label="مذكرة جديدة">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+        </div>
+
+        <!-- Editor Screen -->
+        <div id="editor-view" class="screen">
+            <header class="editor-header">
+                <button class="icon-btn" id="back-btn" aria-label="رجوع">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <h2 id="editor-title">مذكرة جديدة</h2>
+                <button class="icon-btn" id="delete-btn" aria-label="حذف">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+            </header>
+
+            <div class="editor-content">
+                <input type="text" id="note-title" placeholder="العنوان" class="input-title">
+                <textarea id="note-body" placeholder="اكتب مذكرتك هنا..." class="input-body"></textarea>
+                
+                <div class="editor-footer">
+                    <span id="last-saved" class="save-status"></span>
+                    <div class="tags-container">
+                         <!-- Tags could go here, simplified for now to just color picker -->
+                    </div>
+                    <div class="color-picker">
+                        <div class="color-swatch" data-color="#fff">1</div>
+                        <div class="color-swatch" data-color="#e3f2fd">2</div>
+                        <div class="color-swatch" data-color="#fff3e0">3</div>
+                        <div class="color-swatch" data-color="#f3e5f5">4</div>
+                        <div class="color-swatch" data-color="#e8f5e9">5</div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="editor-actions">
+                <button id="save-btn" class="btn-primary">حفظ</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal for Archive/Categories (Simplified) -->
+    <!-- Keeping it simple to just Search and Editor as requested -->
+
+    <script src="script.js"></script>
+</body>
+</html>
